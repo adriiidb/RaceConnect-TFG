@@ -1,0 +1,46 @@
+{
+  "project_info": {
+    "project_number": "285309551533",
+    "project_id": "loginraceconnect",
+    "storage_bucket": "loginraceconnect.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:285309551533:android:3fbd8cd4e94ebe225e5724",
+        "android_client_info": {
+          "package_name": "com.example.race_connect"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "285309551533-uehil4edd724rrng7pn61qk3plkf3q0a.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBsGYFhAStYQYwPnLI5u5LTSmuAPMtLqiE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "285309551533-uehil4edd724rrng7pn61qk3plkf3q0a.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "285309551533-lviukhgiiabbdmgtnleeuamnkdti7ll4.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.raceConnect"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

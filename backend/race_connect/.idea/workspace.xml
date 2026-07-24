@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="77f2b5ac-deaa-407b-8a01-b86fd24bfa3b" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.gitattributes" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.mvn/wrapper/maven-wrapper.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/mvnw" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/mvnw.cmd" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/RaceConnectApplication.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/dto/CampeonatoRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/dto/CampeonatoResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/dto/CarreraRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/dto/CarreraResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/dto/CircuitoRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/dto/CircuitoResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/dto/ClubRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/dto/ClubResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/dto/CocheRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/dto/CocheResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/dto/JugadorRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/dto/JugadorResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/dto/LogroRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/dto/LogroResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/dto/ParticipacionRequest.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/dto/ParticipacionResponse.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/modelo/Campeonato.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/modelo/Carrera.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/modelo/Circuito.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/modelo/Club.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/modelo/Coche.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/modelo/Jugador.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/modelo/Logro.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/modelo/ParticipacionCarrera.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/modelo/enums/Dificultad.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/modelo/enums/EstadoCampeonato.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/modelo/enums/EstadoCarrera.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/modelo/enums/TipoCarrera.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/org/race_connect/race_connect/modelo/enums/TipoLogro.java" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/resources/application.properties" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/org/race_connect/race_connect/RaceConnectApplicationTests.java" beforeDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$/../.." />
+  </component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 6
+}</component>
+  <component name="ProjectId" id="3AO04Quibv8wVKZsGlLqsuIVDBZ" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;Spring Boot.RaceConnectApplication.executor&quot;: &quot;Run&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;ignore.virus.scanning.warn.message&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/adri.db/Documents/RaceConnect-TFG/backend/race_connect&quot;
+  }
+}</component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-cffe25b9f5b3-intellij.indexing.shared.core-IU-253.28294.334" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="77f2b5ac-deaa-407b-8a01-b86fd24bfa3b" name="Changes" comment="" />
+      <created>1772448117770</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1772448117770</updated>
+    </task>
+    <servers />
+  </component>
+</project>
