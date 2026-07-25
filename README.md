@@ -124,7 +124,7 @@ El script de creación de la base de datos está disponible en [`backend/script_
 
 La API REST expone más de 40 endpoints organizados por recurso (jugadores, clubes, circuitos, carreras, coches, campeonatos, logros...).
 
-Documentación interactiva desplegada: https://raceconect-tfg-backend.onrender.com/
+Documentación interactiva desplegada: https://adriiidb.github.io/raceconnect-api-docs/
 
 ---
 
