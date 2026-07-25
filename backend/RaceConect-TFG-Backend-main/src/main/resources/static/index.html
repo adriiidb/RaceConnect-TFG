@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>RaceConnect API</title>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;800&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+
+  <div class="stripe"></div>
+
+  <div class="container">
+
+    <header>
+      <div class="badge">Backend API</div>
+      <h1>Race<span>Connect</span></h1>
+      <p class="subtitle">
+        Plataforma de datos para la gestión de club de slot de competición.<br>API REST construida con Spring Boot.
+      </p>
+      <div class="status-row">
+        <span class="status-dot">Operativo</span>
+        <span class="version">v1.0 · REST · JSON</span>
+      </div>
+    </header>
+
+    <section style="animation-delay:0.1s">
+      <div class="section-label">Endpoints disponibles</div>
+
+      <!-- ── JUGADORES ── -->
+      <div class="model-group">
+        <div class="model-title">Jugadores <span class="model-count">5 endpoints</span></div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/jugadores</span>
+            <a class="btn-open" id="link-jugadores" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista completa de jugadores/pilotos registrados en el sistema.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/jugadores/clubId/{clubId}</span>
+            <a class="btn-open" id="link-jugadores-clubId" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista completa de jugadores/pilotos registrados en un club específico.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method POST">POST</span>
+            <span class="path">/api/jugadores/crear</span>
+            <button class="btn-json" onclick="toggleJson(this)">
+              Ver JSON
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="endpoint-body">
+            Crea un nuevo jugador/piloto en el sistema. Requiere un cuerpo JSON con los datos del jugador.
+            <span class="tag-body">Content-Type: application/json</span>
+          </div>
+          <div class="json-panel">
+            <div class="json-inner">
+              <div class="json-label">
+                Request Body · Ejemplo
+                <button class="btn-copy" onclick="copyJson(this)">Copiar</button>
+              </div>
+              <pre class="json-code"><span class="jp">{</span>
+  <span class="jk">"clubId"</span><span class="jp">:</span> <span class="jn">1</span><span class="jp">,</span>
+  <span class="jk">"nombre"</span><span class="jp">:</span> <span class="js">"Carlos Sainz"</span><span class="jp">,</span>
+  <span class="jk">"email"</span><span class="jp">:</span> <span class="js">"carlos@raceconnect.es"</span><span class="jp">,</span>
+  <span class="jk">"avatarUrl"</span><span class="jp">:</span> <span class="js">"https://example.com/avatar.jpg"</span>
+<span class="jp">}</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method PUT">PUT</span>
+            <span class="path">/api/jugadores/actualizar/{jugadorId}</span>
+            <button class="btn-json" onclick="toggleJson(this)">
+              Ver JSON
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="endpoint-body">
+            Actualiza un nuevo jugador/piloto en el sistema. Requiere un cuerpo JSON con los datos del jugador y el ID del jugador.<br/>
+            <span class="tag-body">Content-Type: application/json</span>
+          </div>
+          <div class="json-panel">
+            <div class="json-inner">
+              <div class="json-label">
+                Request Body · Ejemplo
+                <button class="btn-copy" onclick="copyJson(this)">Copiar</button>
+              </div>
+              <pre class="json-code"><span class="jp">{</span>
+  <span class="jk">"clubId"</span><span class="jp">:</span> <span class="jn">1</span><span class="jp">,</span>
+  <span class="jk">"nombre"</span><span class="jp">:</span> <span class="js">"Carlos Sainz"</span><span class="jp">,</span>
+  <span class="jk">"email"</span><span class="jp">:</span> <span class="js">"carlos@raceconnect.es"</span><span class="jp">,</span>
+  <span class="jk">"avatarUrl"</span><span class="jp">:</span> <span class="js">"https://example.com/avatar.jpg"</span>
+<span class="jp">}</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method DELETE">DELETE</span>
+            <span class="path">/api/jugadores/eliminar/{jugadorId}</span>
+          </div>
+          <div class="endpoint-body">Elimina el jugadores/pilotos registrado. Devuelve una STRING indicando si se ha realizado correctamente.</div>
+        </div>
+      </div>
+
+      <!-- ── CIRCUITOS ── -->
+      <div class="model-group">
+        <div class="model-title">Circuitos <span class="model-count">5 endpoints</span></div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/circuitos</span>
+            <a class="btn-open" id="link-circuitos" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista de circuitos disponibles con su información asociada.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/circuitos/clubId/{clubId}</span>
+            <a class="btn-open" id="link-circuitos-clubId" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista completa de circuitos registrados en un club específico.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method POST">POST</span>
+            <span class="path">/api/circuitos/crear</span>
+            <button class="btn-json" onclick="toggleJson(this)">
+              Ver JSON
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="endpoint-body">
+            Crea un nuevo circuito en el sistema. Requiere un cuerpo JSON con los datos del circuito.
+            <span class="tag-body">Content-Type: application/json</span>
+          </div>
+          <div class="json-panel">
+            <div class="json-inner">
+              <div class="json-label">
+                Request Body · Ejemplo
+                <button class="btn-copy" onclick="copyJson(this)">Copiar</button>
+              </div>
+              <pre class="json-code"><span class="jp">{</span>
+  <span class="jk">"clubId"</span><span class="jp">:</span> <span class="jn">1</span><span class="jp">,</span>
+  <span class="jk">"nombre"</span><span class="jp">:</span> <span class="js">"Circuito de Teruel"</span><span class="jp">,</span>
+  <span class="jk">"descripcion"</span><span class="jp">:</span> <span class="js">"Circuito técnico con curvas rápidas"</span><span class="jp">,</span>
+  <span class="jk">"longitudMetros"</span><span class="jp">:</span> <span class="jn">42.50</span><span class="jp">,</span>
+  <span class="jk">"numCarriles"</span><span class="jp">:</span> <span class="jn">4</span><span class="jp">,</span>
+  <span class="jk">"dificultad"</span><span class="jp">:</span> <span class="js">"MEDIA"</span><span class="jp">,</span>
+  <span class="jk">"activo"</span><span class="jp">:</span> <span class="js">true</span>
+<span class="jp">}</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method PUT">PUT</span>
+            <span class="path">/api/circuitos/actualizar/{circuitoId}</span>
+            <button class="btn-json" onclick="toggleJson(this)">
+              Ver JSON
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="endpoint-body">
+            Actualiza un nuevo circuito en el sistema. Requiere un cuerpo JSON con los datos del circuito y el ID del circuito.
+            <span class="tag-body">Content-Type: application/json</span>
+          </div>
+          <div class="json-panel">
+            <div class="json-inner">
+              <div class="json-label">
+                Request Body · Ejemplo
+                <button class="btn-copy" onclick="copyJson(this)">Copiar</button>
+              </div>
+              <pre class="json-code"><span class="jp">{</span>
+  <span class="jk">"clubId"</span><span class="jp">:</span> <span class="jn">1</span><span class="jp">,</span>
+  <span class="jk">"nombre"</span><span class="jp">:</span> <span class="js">"Circuito de Teruel"</span><span class="jp">,</span>
+  <span class="jk">"descripcion"</span><span class="jp">:</span> <span class="js">"Circuito técnico con curvas rápidas"</span><span class="jp">,</span>
+  <span class="jk">"longitudMetros"</span><span class="jp">:</span> <span class="jn">42.50</span><span class="jp">,</span>
+  <span class="jk">"numCarriles"</span><span class="jp">:</span> <span class="jn">4</span><span class="jp">,</span>
+  <span class="jk">"dificultad"</span><span class="jp">:</span> <span class="js">"MEDIA"</span><span class="jp">,</span>
+  <span class="jk">"activo"</span><span class="jp">:</span> <span class="js">false</span>
+<span class="jp">}</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method DELETE">DELETE</span>
+            <span class="path">/api/circuitos/eliminar/{circuitoId}</span>
+          </div>
+          <div class="endpoint-body">Elimina el circuito registrado. Devuelve una STRING indicando si se ha realizado correctamente.</div>
+        </div>
+      </div>
+
+      <!-- ── CLUBES ── -->
+      <div class="model-group">
+        <div class="model-title">Clubes <span class="model-count">6 endpoints</span></div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/clubes</span>
+            <a class="btn-open" id="link-clubes" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista de clubes disponibles con su información asociada.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/clubes/id/{clubId}</span>
+          </div>
+          <div class="endpoint-body">Devuelve el club correspondiente con su información asociada.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/clubes/firebaseUid/{firebaseUid}</span>
+          </div>
+          <div class="endpoint-body">Devuelve el club correspondiente con su información asociada.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method POST">POST</span>
+            <span class="path">/api/clubes/crear</span>
+            <button class="btn-json" onclick="toggleJson(this)">
+              Ver JSON
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="endpoint-body">
+            Crea un nuevo club en el sistema. Requiere un cuerpo JSON con los datos del club.<br>
+            <span class="tag-body">Content-Type: application/json</span>
+          </div>
+          <div class="json-panel">
+            <div class="json-inner">
+              <div class="json-label">
+                Request Body · Ejemplo
+                <button class="btn-copy" onclick="copyJson(this)">Copiar</button>
+              </div>
+              <pre class="json-code"><span class="jp">{</span>
+  <span class="jk">"nombre"</span><span class="jp">:</span> <span class="js">"Slot Racing Club Teruel"</span><span class="jp">,</span>
+  <span class="jk">"logoUrl"</span><span class="jp">:</span> <span class="js">"https://example.com/logo.png"</span><span class="jp">,</span>
+  <span class="jk">"configuracionJson"</span><span class="jp">:</span> <span class="jp">{</span>
+    <span class="jk">"color"</span><span class="jp">:</span> <span class="js">"#e8001d"</span><span class="jp">,</span>
+    <span class="jk">"maxJugadores"</span><span class="jp">:</span> <span class="jn">20</span>
+  <span class="jp">},</span>
+  <span class="jk">"firebaseUid"</span><span class="jp">:</span> <span class="js">"uid_firebase_abc123"</span>
+<span class="jp">}</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method PUT">PUT</span>
+            <span class="path">/api/clubes/actualizar/{clubId}</span>
+            <button class="btn-json" onclick="toggleJson(this)">
+              Ver JSON
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="endpoint-body">
+            Actualiza un club en el sistema. Requiere un cuerpo JSON con los datos del club y el clubId.<br>
+            <span class="tag-body">Content-Type: application/json</span>
+          </div>
+          <div class="json-panel">
+            <div class="json-inner">
+              <div class="json-label">
+                Request Body · Ejemplo
+                <button class="btn-copy" onclick="copyJson(this)">Copiar</button>
+              </div>
+              <pre class="json-code"><span class="jp">{</span>
+  <span class="jk">"nombre"</span><span class="jp">:</span> <span class="js">"Slot Racing Club Teruel"</span><span class="jp">,</span>
+  <span class="jk">"logoUrl"</span><span class="jp">:</span> <span class="js">"https://example.com/logo.png"</span><span class="jp">,</span>
+  <span class="jk">"configuracionJson"</span><span class="jp">:</span> <span class="jp">{</span>
+    <span class="jk">"color"</span><span class="jp">:</span> <span class="js">"#e8001d"</span><span class="jp">,</span>
+    <span class="jk">"maxJugadores"</span><span class="jp">:</span> <span class="jn">20</span>
+  <span class="jp">},</span>
+  <span class="jk">"firebaseUid"</span><span class="jp">:</span> <span class="js">"uid_firebase_abc123"</span>
+<span class="jp">}</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method DELETE">DELETE</span>
+            <span class="path">/api/clubes/eliminar/{clubId}</span>
+          </div>
+          <div class="endpoint-body">Elimina el club registrado. Devuelve una STRING indicando si se ha realizado correctamente.</div>
+        </div>
+      </div>
+
+      <!-- ── CARRERAS ── -->
+      <div class="model-group">
+        <div class="model-title">Carreras <span class="model-count">6 endpoints</span></div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/carreras</span>
+            <a class="btn-open" id="link-carreras" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista de carreras disponibles con su información asociada.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/carreras/clubId/{clubId}</span>
+            <a class="btn-open" id="link-carreras-clubId" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista completa de carreras registradas en un club específico.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method POST">POST</span>
+            <span class="path">/api/carreras/crear</span>
+            <button class="btn-json" onclick="toggleJson(this)">
+              Ver JSON
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="endpoint-body">
+            Crea una nueva carrera en el sistema. Requiere un cuerpo JSON con los datos de la carrera.
+            <span class="tag-body">Content-Type: application/json</span>
+          </div>
+          <div class="json-panel">
+            <div class="json-inner">
+              <div class="json-label">
+                Request Body · Ejemplo
+                <button class="btn-copy" onclick="copyJson(this)">Copiar</button>
+              </div>
+              <pre class="json-code"><span class="jp">{</span>
+  <span class="jk">"clubId"</span><span class="jp">:</span> <span class="jn">1</span><span class="jp">,</span>
+  <span class="jk">"circuitoId"</span><span class="jp">:</span> <span class="jn">3</span><span class="jp">,</span>
+  <span class="jk">"nombre"</span><span class="jp">:</span> <span class="js">"Gran Premio de Aragón"</span><span class="jp">,</span>
+  <span class="jk">"fecha"</span><span class="jp">:</span> <span class="js">"2025-06-14T10:00:00"</span><span class="jp">,</span>
+  <span class="jk">"tipo"</span><span class="jp">:</span> <span class="js">"FINAL"</span><span class="jp">,</span>
+  <span class="jk">"numVueltas"</span><span class="jp">:</span> <span class="jn">20</span><span class="jp">,</span>
+  <span class="jk">"observaciones"</span><span class="jp">:</span> <span class="js">"Carrera puntuable para el campeonato"</span>
+<span class="jp">}</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method PUT">PUT</span>
+            <span class="path">/api/carreras/actualizar/{carreraId}</span>
+            <button class="btn-json" onclick="toggleJson(this)">
+              Ver JSON
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="endpoint-body">
+            Actualiza una carrera en el sistema. Requiere un cuerpo JSON con los datos de la carrera y el ID de la carrera.
+            <span class="tag-body">Content-Type: application/json</span>
+          </div>
+          <div class="json-panel">
+            <div class="json-inner">
+              <div class="json-label">
+                Request Body · Ejemplo
+                <button class="btn-copy" onclick="copyJson(this)">Copiar</button>
+              </div>
+              <pre class="json-code"><span class="jp">{</span>
+  <span class="jk">"clubId"</span><span class="jp">:</span> <span class="jn">1</span><span class="jp">,</span>
+  <span class="jk">"circuitoId"</span><span class="jp">:</span> <span class="jn">3</span><span class="jp">,</span>
+  <span class="jk">"nombre"</span><span class="jp">:</span> <span class="js">"Gran Premio de Aragón"</span><span class="jp">,</span>
+  <span class="jk">"fecha"</span><span class="jp">:</span> <span class="js">"2025-06-14T10:00:00"</span><span class="jp">,</span>
+  <span class="jk">"tipo"</span><span class="jp">:</span> <span class="js">"FINAL"</span><span class="jp">,</span>
+  <span class="jk">"numVueltas"</span><span class="jp">:</span> <span class="jn">20</span><span class="jp">,</span>
+  <span class="jk">"observaciones"</span><span class="jp">:</span> <span class="js">"Carrera puntuable para el campeonato"</span>
+<span class="jp">}</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method PUT">PUT</span>
+            <span class="path">/api/carreras/cambiar-estado/{carreraId}</span>
+            <button class="btn-json" onclick="toggleJson(this)">
+              Ver JSON
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="endpoint-body">
+            Cambia el estado de una carrera en el sistema. Requiere un cuerpo JSON con el nuevo estado y el ID de la carrera Solo se aceptan los estados del enum [PENDIENTE, EN_CURSO, FINALIZADA, CANCELADA].
+            <span class="tag-body">Content-Type: application/json</span>
+          </div>
+          <div class="json-panel">
+            <div class="json-inner">
+              <div class="json-label">
+                Request Body · Ejemplo
+                <button class="btn-copy" onclick="copyJson(this)">Copiar</button>
+              </div>
+              <pre class="json-code"><span class="jp">{</span>
+  <span class="jk">"estadoCarrera"</span><span class="jp">:</span> <span class="jn">"EN_CURSO"</span><span class="jp"></span>
+<span class="jp">}</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method DELETE">DELETE</span>
+            <span class="path">/api/carreras/eliminar/{carreraId}</span>
+          </div>
+          <div class="endpoint-body">Elimina la carrera registrada. Devuelve una STRING indicando si se ha realizado correctamente.</div>
+        </div>
+      </div>
+
+      <!-- ── PARTICIPACIÓN CARRERAS ── -->
+      <div class="model-group">
+        <div class="model-title">Participación en Carreras <span class="model-count">3 endpoints</span></div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/participacion-carreras</span>
+            <a class="btn-open" id="link-participaciones" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista de participaciones en carreras con su información asociada.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/participacion-carreras/carrera/{carreraId}</span>
+            <a class="btn-open" id="link-participaciones-carreraId" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista de participaciones en carreras por carreraId con su información asociada.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method POST">POST</span>
+            <span class="path">/api/participacion-carreras/crear</span>
+            <button class="btn-json" onclick="toggleJson(this)">
+              Ver JSON
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="endpoint-body">
+            Crea una nueva participación en una carrera. Requiere un cuerpo JSON con los datos de la participación.
+            <span class="tag-body">Content-Type: application/json</span>
+          </div>
+          <div class="json-panel">
+            <div class="json-inner">
+              <div class="json-label">
+                Request Body · Ejemplo
+                <button class="btn-copy" onclick="copyJson(this)">Copiar</button>
+              </div>
+              <pre class="json-code"><span class="jp">{</span>
+  <span class="jk">"jugadorId"</span><span class="jp">:</span> <span class="jn">5</span><span class="jp">,</span>
+  <span class="jk">"cocheId"</span><span class="jp">:</span> <span class="jn">2</span><span class="jp">,</span>
+  <span class="jk">"carreraId"</span><span class="jp">:</span> <span class="jn">12</span><span class="jp">,</span>
+  <span class="jk">"posicion"</span><span class="jp">:</span> <span class="jn">1</span><span class="jp">,</span>
+  <span class="jk">"tiempoTotal"</span><span class="jp">:</span> <span class="js">"00:18:45"</span><span class="jp">,</span>
+  <span class="jk">"mejorVuelta"</span><span class="jp">:</span> <span class="js">"00:00:32"</span><span class="jp">,</span>
+  <span class="jk">"vueltasCompletadas"</span><span class="jp">:</span> <span class="jn">20</span><span class="jp">,</span>
+  <span class="jk">"descalificado"</span><span class="jp">:</span> <span class="jb">false</span><span class="jp">,</span>
+  <span class="jk">"notas"</span><span class="jp">:</span> <span class="js">"Carrera limpia, sin incidencias"</span>
+<span class="jp">}</span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── COCHES ── -->
+      <div class="model-group">
+        <div class="model-title">Coches <span class="model-count">5 endpoints</span></div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/coches</span>
+            <a class="btn-open" id="link-coches" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista de coches disponibles con su información asociada.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/coches/clubId/{clubId}</span>
+            <a class="btn-open" id="link-coches-clubId" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista completa de coches registrados en un club específico.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method POST">POST</span>
+            <span class="path">/api/coches/crear</span>
+            <button class="btn-json" onclick="toggleJson(this)">
+              Ver JSON
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="endpoint-body">
+            Crea un nuevo coche en el sistema. Requiere un cuerpo JSON con los datos del coche.
+            <span class="tag-body">Content-Type: application/json</span>
+          </div>
+          <div class="json-panel">
+            <div class="json-inner">
+              <div class="json-label">
+                Request Body · Ejemplo
+                <button class="btn-copy" onclick="copyJson(this)">Copiar</button>
+              </div>
+              <pre class="json-code"><span class="jp">{</span>
+  <span class="jk">"clubId"</span><span class="jp">:</span> <span class="jn">1</span><span class="jp">,</span>
+  <span class="jk">"marca"</span><span class="jp">:</span> <span class="js">"Scalextric"</span><span class="jp">,</span>
+  <span class="jk">"modelo"</span><span class="jp">:</span> <span class="js">"Ferrari F40"</span><span class="jp">,</span>
+  <span class="jk">"numero"</span><span class="jp">:</span> <span class="jn">7</span><span class="jp">,</span>
+  <span class="jk">"color"</span><span class="jp">:</span> <span class="js">"Rojo"</span><span class="jp">,</span>
+  <span class="jk">"caracteristicas"</span><span class="jp">:</span> <span class="jp">{</span>
+    <span class="jk">"motor"</span><span class="jp">:</span> <span class="js">"stock"</span><span class="jp">,</span>
+    <span class="jk">"neumaticos"</span><span class="jp">:</span> <span class="js">"slick"</span>
+  <span class="jp">}</span>
+  <span class="jk">"iconoUrl"</span><span class="jp">:</span> <span class="js">"coche_1"</span><span class="jp">,</span>
+<span class="jp">}</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method PUT">PUT</span>
+            <span class="path">/api/coches/actualizar/{cocheId}</span>
+            <button class="btn-json" onclick="toggleJson(this)">
+              Ver JSON
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="endpoint-body">
+            Actualiza un coche en el sistema. Requiere un cuerpo JSON con los datos del coche y el ID del coche.
+            <span class="tag-body">Content-Type: application/json</span>
+          </div>
+          <div class="json-panel">
+            <div class="json-inner">
+              <div class="json-label">
+                Request Body · Ejemplo
+                <button class="btn-copy" onclick="copyJson(this)">Copiar</button>
+              </div>
+              <pre class="json-code"><span class="jp">{</span>
+  <span class="jk">"clubId"</span><span class="jp">:</span> <span class="jn">1</span><span class="jp">,</span>
+  <span class="jk">"marca"</span><span class="jp">:</span> <span class="js">"Scalextric"</span><span class="jp">,</span>
+  <span class="jk">"modelo"</span><span class="jp">:</span> <span class="js">"Ferrari F40"</span><span class="jp">,</span>
+  <span class="jk">"numero"</span><span class="jp">:</span> <span class="jn">7</span><span class="jp">,</span>
+  <span class="jk">"color"</span><span class="jp">:</span> <span class="js">"Rojo"</span><span class="jp">,</span>
+  <span class="jk">"caracteristicas"</span><span class="jp">:</span> <span class="jp">{</span>
+    <span class="jk">"motor"</span><span class="jp">:</span> <span class="js">"stock"</span><span class="jp">,</span>
+    <span class="jk">"neumaticos"</span><span class="jp">:</span> <span class="js">"slick"</span>
+  <span class="jp">}</span>
+  <span class="jk">"iconoUrl"</span><span class="jp">:</span> <span class="js">"coche_1"</span><span class="jp">,</span>
+<span class="jp">}</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method DELETE">DELETE</span>
+            <span class="path">/api/coches/eliminar/{cocheId}</span>
+          </div>
+          <div class="endpoint-body">Elimina el coche registrado. Devuelve una STRING indicando si se ha realizado correctamente.</div>
+        </div>
+      </div>
+
+      <!-- ── CAMPEONATOS ── -->
+      <div class="model-group">
+        <div class="model-title">Campeonatos <span class="model-count">5 endpoints</span></div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/campeonatos</span>
+            <a class="btn-open" id="link-campeonatos" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista de campeonatos disponibles con su información asociada.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/campeonatos/clubId/{clubId}</span>
+            <a class="btn-open" id="link-campeonatos-clubId" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista completa de campeonatos registrados en un club específico.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method POST">POST</span>
+            <span class="path">/api/campeonatos/crear</span>
+            <button class="btn-json" onclick="toggleJson(this)">
+              Ver JSON
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="endpoint-body">
+            Crea un nuevo campeonato en el sistema. Requiere un cuerpo JSON con los datos del campeonato.
+            <span class="tag-body">Content-Type: application/json</span>
+          </div>
+          <div class="json-panel">
+            <div class="json-inner">
+              <div class="json-label">
+                Request Body · Ejemplo
+                <button class="btn-copy" onclick="copyJson(this)">Copiar</button>
+              </div>
+              <pre class="json-code"><span class="jp">{</span>
+  <span class="jk">"clubId"</span><span class="jp">:</span> <span class="jn">1</span><span class="jp">,</span>
+  <span class="jk">"nombre"</span><span class="jp">:</span> <span class="js">"Campeonato Nacional Slot 2025"</span><span class="jp">,</span>
+  <span class="jk">"descripcion"</span><span class="jp">:</span> <span class="js">"Campeonato anual de slot de competición"</span><span class="jp">,</span>
+  <span class="jk">"fechaInicio"</span><span class="jp">:</span> <span class="js">"2025-03-01"</span><span class="jp">,</span>
+  <span class="jk">"fechaFin"</span><span class="jp">:</span> <span class="js">"2025-11-30"</span><span class="jp">,</span>
+  <span class="jk">"estado"</span><span class="jp">:</span> <span class="js">"EN_CURSO"</span><span class="jp">,</span>
+  <span class="jk">"reglasPuntuacion"</span><span class="jp">:</span> <span class="jp">{</span>
+    <span class="jk">"victoria"</span><span class="jp">:</span> <span class="jn">25</span><span class="jp">,</span>
+    <span class="jk">"segundoPuesto"</span><span class="jp">:</span> <span class="jn">18</span><span class="jp">,</span>
+    <span class="jk">"vueltaRapida"</span><span class="jp">:</span> <span class="jn">1</span>
+  <span class="jp">},</span>
+  <span class="jk">"carreras"</span><span class="jp">:</span> <span class="jp">[</span>
+    <span class="jp">{</span>
+      <span class="jk">"campeonatoId"</span><span class="jp">:</span> <span class="jn">1</span><span class="jp">,</span>
+      <span class="jk">"carreraId"</span><span class="jp">:</span> <span class="jn">8</span><span class="jp">,</span>
+      <span class="jk">"orden"</span><span class="jp">:</span> <span class="jn">1</span>
+    <span class="jp">}</span>
+  <span class="jp">]</span>
+<span class="jp">}</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method PUT">PUT</span>
+            <span class="path">/api/campeonatos/actualizar/{campeonatoId}</span>
+            <button class="btn-json" onclick="toggleJson(this)">
+              Ver JSON
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="endpoint-body">
+            Actualiza un nuevo campeonato en el sistema. Requiere un cuerpo JSON con los datos del campeonato y el ID del campeonato.
+            <span class="tag-body">Content-Type: application/json</span>
+          </div>
+          <div class="json-panel">
+            <div class="json-inner">
+              <div class="json-label">
+                Request Body · Ejemplo
+                <button class="btn-copy" onclick="copyJson(this)">Copiar</button>
+              </div>
+              <pre class="json-code"><span class="jp">{</span>
+  <span class="jk">"clubId"</span><span class="jp">:</span> <span class="jn">1</span><span class="jp">,</span>
+  <span class="jk">"nombre"</span><span class="jp">:</span> <span class="js">"Campeonato Nacional Slot 2025"</span><span class="jp">,</span>
+  <span class="jk">"descripcion"</span><span class="jp">:</span> <span class="js">"Campeonato anual de slot de competición"</span><span class="jp">,</span>
+  <span class="jk">"fechaInicio"</span><span class="jp">:</span> <span class="js">"2025-03-01"</span><span class="jp">,</span>
+  <span class="jk">"fechaFin"</span><span class="jp">:</span> <span class="js">"2025-11-30"</span><span class="jp">,</span>
+  <span class="jk">"estado"</span><span class="jp">:</span> <span class="js">"EN_CURSO"</span><span class="jp">,</span>
+  <span class="jk">"reglasPuntuacion"</span><span class="jp">:</span> <span class="jp">{</span>
+    <span class="jk">"victoria"</span><span class="jp">:</span> <span class="jn">25</span><span class="jp">,</span>
+    <span class="jk">"segundoPuesto"</span><span class="jp">:</span> <span class="jn">18</span><span class="jp">,</span>
+    <span class="jk">"vueltaRapida"</span><span class="jp">:</span> <span class="jn">1</span>
+  <span class="jp">},</span>
+  <span class="jk">"carreras"</span><span class="jp">:</span> <span class="jp">[</span>
+    <span class="jp">{</span>
+      <span class="jk">"campeonatoId"</span><span class="jp">:</span> <span class="jn">1</span><span class="jp">,</span>
+      <span class="jk">"carreraId"</span><span class="jp">:</span> <span class="jn">8</span><span class="jp">,</span>
+      <span class="jk">"orden"</span><span class="jp">:</span> <span class="jn">1</span>
+    <span class="jp">}</span>
+  <span class="jp">]</span>
+<span class="jp">}</span></pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method DELETE">DELETE</span>
+            <span class="path">/api/campeonatos/eliminar/{campeonatoId}</span>
+          </div>
+          <div class="endpoint-body">Elimina el campeonato registrado. Devuelve una STRING indicando si se ha realizado correctamente.</div>
+        </div>
+      </div>
+
+      <!-- ── CARRERAS CAMPEONATOS ── -->
+      <div class="model-group">
+        <div class="model-title">Carreras Campeonatos <span class="model-count">3 endpoints</span></div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/carreras-campeonatos</span>
+            <a class="btn-open" id="link-carreras-campeonatos" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista de carreras asociadas a campeonatos con su información.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/carreras-campeonatos/campeonato/{campeonatoId}</span>
+            <a class="btn-open" id="link-carreras-campeonatos-campeonatoId" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista de carreras asociadas a campeonatos con su información. Busca por ID de campeonato.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method POST">POST</span>
+            <span class="path">/api/carreras-campeonatos/crear</span>
+            <button class="btn-json" onclick="toggleJson(this)">
+              Ver JSON
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="endpoint-body">
+            Crea una nueva carrera en un campeonato. Requiere un cuerpo JSON con los datos de la carrera.
+            <span class="tag-body">Content-Type: application/json</span>
+          </div>
+          <div class="json-panel">
+            <div class="json-inner">
+              <div class="json-label">
+                Request Body · Ejemplo
+                <button class="btn-copy" onclick="copyJson(this)">Copiar</button>
+              </div>
+              <pre class="json-code"><span class="jp">{</span>
+  <span class="jk">"campeonatoId"</span><span class="jp">:</span> <span class="jn">1</span><span class="jp">,</span>
+  <span class="jk">"carreraId"</span><span class="jp">:</span> <span class="jn">8</span><span class="jp">,</span>
+  <span class="jk">"orden"</span><span class="jp">:</span> <span class="jn">1</span>
+<span class="jp">}</span></pre>
+            </div>
+          </div>
+          
+        </div>
+        
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method DELETE">DELETE</span>
+            <span class="path">/api/carreras-campeonatos/eliminar/{campeonatoId}</span>
+          </div>
+          <div class="endpoint-body">Elimina las carrera asociada a un campeonato. Devuelve una STRING indicando si se ha realizado correctamente.</div>
+        </div>
+    </div>
+
+      
+
+      <!-- ── PARTICIPANTE CAMPEONATOS ── -->
+      <div class="model-group">
+        <div class="model-title">Participante Campeonatos <span class="model-count">3 endpoints</span></div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/participantes-campeonatos</span>
+            <a class="btn-open" id="link-participantes-campeonatos" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista de carreras asociadas a campeonatos con su información.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/participantes-campeonatos/campeonato/{campeonatoId}</span>
+            <a class="btn-open" id="link-participantes-campeonatos-campeonatoId" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista de participantes asociados a un campeonato con su información. Busca por ID de campeonato.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method POST">POST</span>
+            <span class="path">/api/participantes-campeonatos/crear</span>
+            <button class="btn-json" onclick="toggleJson(this)">
+              Ver JSON
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 4l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+          <div class="endpoint-body">
+            Crea un nuevo participante en un campeonato. Requiere un cuerpo JSON con los datos del participante.
+            <span class="tag-body">Content-Type: application/json</span>
+          </div>
+          <div class="json-panel">
+            <div class="json-inner">
+              <div class="json-label">
+                Request Body · Ejemplo
+                <button class="btn-copy" onclick="copyJson(this)">Copiar</button>
+              </div>
+              <pre class="json-code"><span class="jp">{</span>
+  <span class="jk">"campeonatoId"</span><span class="jp">:</span> <span class="jn">1</span><span class="jp">,</span>
+  <span class="jk">"jugadorId"</span><span class="jp">:</span> <span class="jn">5</span><span class="jp">,</span>
+  <span class="jk">"posicionCampeonato"</span><span class="jp">:</span> <span class="jn">1</span>
+  <span class="jk">"puntos"</span><span class="jp">:</span> <span class="jn">100</span>
+<span class="jp">}</span></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── LOGROS ── -->
+      <div class="model-group">
+        <div class="model-title">Logros <span class="model-count">2 endpoints</span></div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/logros</span>
+            <a class="btn-open" id="link-logros" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista de logros disponibles con su información asociada.</div>
+        </div>
+
+        <div class="endpoint">
+          <div class="endpoint-header">
+            <span class="method GET">GET</span>
+            <span class="path">/api/logros/jugadorId/{jugadorId}</span>
+            <a class="btn-open" id="link-logros-jugadorId" href="#" target="_blank" rel="noopener">
+              Abrir
+              <svg viewBox="0 0 12 12" fill="none"><path d="M2 10L10 2M10 2H5M10 2V7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+          <div class="endpoint-body">Devuelve la lista de logros disponibles con su información asociada.</div>
+        </div>
+      </div>
+
+    </section>
+
+    <section style="animation-delay:0.25s">
+      <div class="section-label">Información general</div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="label">Base URL</div>
+          <div class="value"><code id="base-url-display"></code></div>
+        </div>
+        <div class="info-card">
+          <div class="label">Formato de respuesta</div>
+          <div class="value"><code>application/json</code></div>
+        </div>
+        <div class="info-card">
+          <div class="label">Autenticación</div>
+          <div class="value">No requerida</div>
+        </div>
+        <div class="info-card">
+          <div class="label">Framework</div>
+          <div class="value">Spring Boot · Java</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>RACECONNECT BACKEND</span>
+      <span>Spring Boot · Render</span>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
